@@ -8,6 +8,13 @@
 
 **Input**: User description: "대단원 3단계 브랜치 전략 실습 교안 작성을 위한 리서치를 진행하고 스펙 작성"
 
+## Clarifications
+
+### Session 2026-12-08
+
+- Q: Should Unit 3 explicitly cover `git merge --squash` manual commit + `git branch -D` behavior, `git stash -u` for untracked files, and `git tag -a` annotated tags with tag push notes? → A: Yes, require all three technical accuracy safeguards in `FR-004` and `FR-005`.
+- Q: Should Unit 3 match Units 1 and 2 with a 17-step standalone local practice repository structure and exclude interactive `git rebase -i`? → A: Yes, structure Unit 3 as 17 sequential steps in a standalone local practice repository, practicing `git rebase main` only (excluding `git rebase -i`, and noting `--force-with-lease` conceptually).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Compare Branching Strategies and Practice GitHub Flow & Git Flow (Priority: P1)
@@ -117,9 +124,14 @@ pre-operation state and that `git reflog` locates pre-rebase commits.
   been pushed to a shared remote branch? The guide MUST prominently teach the
   **Golden Rule of Rebasing** (never rebase shared/pushed commits) before
   running `git rebase`, and explain `git reflog` recovery if done by mistake.
-- What happens when a learner switches branches with uncommitted changes and
-  Git blocks the switch? The guide MUST show how `git stash` solves this
-  cleanly without making a messy "WIP" commit.
+- What happens when a learner runs `git branch -d` after `git merge --squash`
+  and sees `not fully merged`? The guide MUST explain that `--squash` stages
+  changes without auto-committing (requiring `git commit`) and leaves no merge
+  parent pointer, so `git branch -D` is needed after confirming the squash
+  commit.
+- What happens when a learner creates a brand-new untracked file and runs
+  `git stash` without `-u`? The guide MUST explain that default `git stash`
+  ignores untracked files and teach `git stash -u` (`--include-untracked`).
 - What happens when a learner thinks Trunk-Based Development (TBD) requires
   direct commits to `main` without safety nets? The guide MUST clarify that
   TBD is presented conceptually as an industry model requiring mature automated
@@ -137,7 +149,8 @@ pre-operation state and that `git reflog` locates pre-rebase commits.
 - **FR-001**: The deliverable MUST be a single consolidated Korean
   learner-facing Markdown guide (Unit 3, building on Unit 1
   `docs/git-practice-guide.md` and Unit 2 `docs/github-practice-guide.md`)
-  organized into fine-grained, sequential single-concept steps.
+  organized into **17 sequential single-concept steps** executed in a
+  standalone local practice repository.
 - **FR-002**: Each hands-on step MUST include a clear learning objective,
   plain-Korean inline explanations of new terms, runnable POSIX/Git commands,
   expected observations, and a verification checkpoint.
@@ -146,14 +159,18 @@ pre-operation state and that `git reflog` locates pre-rebase commits.
   branch structure, release cadence, pros/cons, and when beginners should choose
   each; TBD taught conceptually without requiring external CI/CD infrastructure).
 - **FR-004**: The guide MUST provide hands-on steps for **GitHub Flow**
-  (comparing standard `--no-ff` merge vs. `--squash` merge) and **Git Flow**
-  core lifecycle (`main` + `develop`, `feature/*`, `release/*` with `git tag`,
-  and `hotfix/*` merged back into both `main` and `develop`).
+  (comparing `--no-ff` merge vs. `--squash` merge, explicitly explaining that
+  `--squash` requires a manual `git commit` and `git branch -D` cleanup) and
+  **Git Flow** core lifecycle (`main` + `develop`, `feature/*`, `release/*`
+  with annotated `git tag -a` and noting separate tag push, and `hotfix/*`
+  merged back into both `main` and `develop`).
 - **FR-005**: The guide MUST provide hands-on steps for **`git stash`**
-  (`stash`, `stash list`, `stash pop` / `apply`), **`git rebase`** (local-only
-  feature branch onto `main`, with a prominent **Golden Rule of Rebasing**
-  warning before the command), and **`git cherry-pick`** (applying a single
-  commit hash onto another branch).
+  (`stash`, `stash -u` for untracked files, `stash list`, `stash pop` /
+  `apply`), **`git rebase`** (local-only feature branch onto `main` via
+  `git rebase main`, excluding interactive `git rebase -i`, with a prominent
+  **Golden Rule of Rebasing** warning before the command and noting
+  `--force-with-lease` conceptually), and **`git cherry-pick`** (applying a
+  single commit hash onto another branch).
 - **FR-006**: The guide MUST include a dedicated Panic Escape & Troubleshooting
   section covering: (a) `git rebase --abort` / `--continue`, (b) recovering from
   an accidental rebase via `git reflog`, (c) `git stash pop` conflict handling
@@ -203,5 +220,9 @@ pre-operation state and that `git reflog` locates pre-rebase commits.
 - Trunk-Based Development is covered conceptually (with its CI/CD and feature-flag
   prerequisites) rather than requiring learners to set up external CI/CD
   pipelines.
-- Exact step count, deliverable file path, and verification test structure will
-  be finalized during `/speckit-plan`.
+- All Unit 3 hands-on exercises run in a standalone local practice repository
+  (requiring no live GitHub network connection), while noting how remote
+  commands such as `git push origin <tag>` and `--force-with-lease` apply in
+  team repositories.
+- Exact deliverable file path and verification test structure will be
+  finalized during `/speckit-plan`.
