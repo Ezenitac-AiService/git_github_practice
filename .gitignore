@@ -1,0 +1,21 @@
+# 기존 실습 제외 항목 유지
+.env
+.env.*
+christmastree.png
+*.png
+*.iso
+images/
+
+# Python 캐시 및 테스트 산출물
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# 운영체제 및 편집기 임시 파일
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
