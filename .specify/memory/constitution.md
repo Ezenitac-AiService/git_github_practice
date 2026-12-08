@@ -1,15 +1,13 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.1 -> 1.1.0 (project curriculum & remote-test alignment)
+- Version change: 1.2.1 -> 1.2.2 (editorial self-compliance polish)
 - Modified principles:
-  - I: Reflected the 3-unit curriculum structure (Unit 1 Local Git, Unit 2
-    GitHub & Basic PR Collaboration, Unit 3 Branching Strategies) and `docs/`
-    guide placement.
-  - III: Added deterministic local bare-repository (`git init --bare`) and
-    `GIT_CONFIG_GLOBAL` isolation guidance for authentic Git/GitHub testing.
+  - III: Replaced lowercase `must` in Rationale with `need to` for strict BCP
+    14 keyword hygiene.
 - Modified sections:
-  - Development Workflow & Quality Gates: Referenced `tests/` automated GFM
-    and real `git` E2E verification.
+  - Development Workflow & Quality Gates: Clarified `applicable sequential
+    gates` so phase-specific gates (such as Adversarial Clarification Gate)
+    apply in their respective workflow phase without ambiguity.
 - Added sections: None
 - Removed sections: None
 - Follow-up TODOs: None
@@ -43,10 +41,11 @@ not block hands-on practice.
 
 ### II. Evidence-Based Decisions (NON-NEGOTIABLE)
 
-- All technical, architectural, and pedagogical decisions MUST be grounded in
-  verifiable evidence obtained through research tools prior to execution
-  (official references, official guides, reference implementations, and verified
-  industry trends).
+- All technical, architectural, and pedagogical decisions—including
+  clarification critiques, risk assessments, and proposed options—MUST be
+  grounded in verifiable evidence obtained through research tools prior to
+  execution (official references, official guides, reference implementations,
+  and verified industry trends).
 - Agents MUST NOT make guesses, rely solely on memory, or make unverified
   unilateral decisions.
 
@@ -75,8 +74,9 @@ materials.
   modified or hardcoded for replay, and recorded fixtures SHOULD be refreshed
   periodically when schemas change.
 
-**Rationale**: Learners must observe authentic tool behavior and failure modes
-rather than artificial stubs that break when applied outside the classroom.
+**Rationale**: Learners need to observe authentic tool behavior and failure
+modes rather than artificial stubs that break when applied outside the
+classroom.
 
 ### IV. Pragmatic Test-Driven Development
 
@@ -139,19 +139,27 @@ accessible, and strict GFM rules prevent broken rendering on GitHub.
 
 ## Development Workflow & Quality Gates
 
-All repository changes MUST pass the following sequential gates:
+All repository changes MUST pass the applicable sequential gates:
 
 1. **Research Gate**: Secure official documentation and guide evidence before
-   design or editing.
-2. **TDD & Verification Gate**: Classify code as short procedural vs. modular,
+   design, clarification, or editing.
+2. **Adversarial Clarification Gate**: During `/speckit-clarify`, agents MUST
+   screen candidate issues for importance and feasibility first; when
+   clarification is warranted, agents MUST conduct multi-persona deep analysis
+   from an adversarial critic perspective—explicitly examining consistency,
+   contradictions, errors, conflicts, coherence, accuracy, suitability, and
+   validity alongside pedagogical value, step length, and beginner
+   difficulty—grounded in verified research evidence before asking
+   clarification questions.
+3. **TDD & Verification Gate**: Classify code as short procedural vs. modular,
    then verify via runtime execution output or test-first (Red-Green-Refactor)
    execution (`tests/`).
-3. **Pedagogical Review Gate**: Confirm English identifiers, accessible Korean
+4. **Pedagogical Review Gate**: Confirm English identifiers, accessible Korean
    comments, inline term explanations, and absence of mocking or hardcoding.
-4. **Markdown GFM Gate**: Run automated lint/tests (`tests/test_markdown_gfm.py`)
+5. **Markdown GFM Gate**: Run automated lint/tests (`tests/test_markdown_gfm.py`)
    before commit or push to confirm zero errors for code fences, `*{3,}`, and
    `punctuation + ** + particle` patterns.
-5. **Commit Gate**: Write concrete, detailed, and friendly Korean Git commit
+6. **Commit Gate**: Write concrete, detailed, and friendly Korean Git commit
    messages.
 
 ## Governance
@@ -176,4 +184,4 @@ All repository changes MUST pass the following sequential gates:
   - `PATCH`: Clarifications, wording improvements, typo fixes, or non-semantic
     refinements.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-08
+**Version**: 1.2.2 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-08
