@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import unittest
 
-GUIDE_PATH = Path(__file__).resolve().parent.parent / "docs" / "git-practice-guide.md"
+DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
 
 # 목록 항목 시작 패턴 (예: "- ", "* ", "1. ")
 LIST_ITEM_RE = re.compile(r"^(\s*)(?:[-*+]|\d+\.)\s+")
@@ -100,12 +100,19 @@ def find_gfm_violations(markdown_text: str) -> list[str]:
 class TestMarkdownGfmCompliance(unittest.TestCase):
     """교안 마크다운 문서의 GFM/CommonMark 렌더링 안전성을 검증합니다."""
 
-    def test_guide_exists_and_has_no_gfm_violations(self) -> None:
-        # 교안 파일이 존재하고 GFM 위반 항목이 0건인지 확인합니다.
-        self.assertTrue(GUIDE_PATH.exists(), f"교안 파일이 없습니다: {GUIDE_PATH}")
-        content = GUIDE_PATH.read_text(encoding="utf-8")
-        violations = find_gfm_violations(content)
-        self.assertEqual(violations, [], f"GFM 위반 발견:\n" + "\n".join(violations))
+    def test_all_learner_guides_have_no_gfm_violations(self) -> None:
+        # docs/ 아래 모든 학습자용 마크다운 교안이 GFM 렌더링 규칙을 준수하는지 확인합니다.
+        md_files = sorted(DOCS_DIR.glob("*.md"))
+        self.assertGreaterEqual(len(md_files), 1, f"교안 파일이 없습니다: {DOCS_DIR}")
+        for md_path in md_files:
+            with self.subTest(guide=md_path.name):
+                content = md_path.read_text(encoding="utf-8")
+                violations = find_gfm_violations(content)
+                self.assertEqual(
+                    violations,
+                    [],
+                    f"{md_path.name} GFM 위반 발견:\n" + "\n".join(violations),
+                )
 
 
 if __name__ == "__main__":

@@ -12,9 +12,11 @@
 
 ### Session 2026-12-08
 
-- Q: Should the `23_github` remote and collaboration topics be broken down into finer-grained single-concept steps with a dedicated GitHub HTTPS authentication step (GCM/PAT) before the first `push`? → A: Yes, decompose into fine-grained single-concept sequential steps (16–18 steps) and add a dedicated GitHub authentication prep step (GCM browser login and PAT) before the first `push`.
+- Q: Should the `23_github` remote and collaboration topics be broken down into finer-grained single-concept steps with a dedicated GitHub HTTPS authentication step (GCM/PAT) before the first `push`? → A: Yes, decompose into fine-grained single-concept sequential steps (17 steps) and add a dedicated GitHub authentication prep step (GCM browser login and PAT) before the first `push`.
 - Q: How should merge conflicts (`<<<<<<<`, `=======`, `>>>>>>>`) and GitHub panic situations (`push` rejection, accidental commits on `main`, authentication/remote URL errors) be structured? → A: Include a dedicated Panic Escape & Troubleshooting Guide at the end of the document covering all 4 crisis scenarios.
 - Q: How does Unit 2 (`002-github-step-by-step-guide`) position itself relative to Unit 3 (Branching Strategies)? → A: Unit 2 focuses on GitHub remote workflows and basic branch/PR collaboration, while formal branching strategies (Git Flow, `stash`, `rebase`, `cherry-pick`) are scoped to Unit 3 and briefly previewed at the end of Unit 2.
+- Q: How should Part 3 (Collaborators & Pull Request review) handle solo self-study learners vs. paired trainees? → A: Document both paths explicitly—paired trainees invite a partner and cross-review, while solo learners skip collaborator invitation and complete branch push, PR creation, self-review, and merge on their own repository.
+- Q: Should Part 1 explicitly guard against the GitHub "Add a README file" initial-push trap, nested `.git` directories during `git clone`, and broken `.png` image references? → A: Yes—require an empty GitHub repository warning, require leaving any existing `.git` folder (`cd ..`) before `git clone`, and use text-based GitHub UI instructions instead of `.png` image links.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -119,6 +121,15 @@ resolution steps restores a clean, synchronized repository state.
 
 ### Edge Cases
 
+- What happens when a learner checks "Add a README file" or `.gitignore` while
+  creating a new GitHub repository and then attempts an initial `git push`?
+  The guide MUST warn learners upfront to create an empty repository (leaving
+  those checkboxes unchecked) so the initial push does not fail with
+  `unrelated histories`.
+- What happens when a learner runs `git clone` while still inside an existing
+  local Git repository (`git-practice` or `ex02`)? The guide MUST instruct
+  learners to move back to a parent folder (`cd ..`) first so `.git`
+  repositories are never nested.
 - What happens when `23_github/github.md` or `23_github/협업.md` uses
   placeholder URLs (e.g., `https://github.com/계정이름/저장소이름.git`) or
   instructor-specific URLs (e.g., `https://github.com/Ezenitac-AiService`)?
@@ -144,7 +155,7 @@ resolution steps restores a clean, synchronized repository state.
 - **FR-001**: The deliverable MUST be a single consolidated Korean
   learner-facing Markdown guide covering all remote repository and
   collaboration topics from `23_github/github.md` and `23_github/협업.md`,
-  decomposed into fine-grained single-concept sequential steps (16–18 steps)
+  decomposed into fine-grained single-concept sequential steps (17 steps)
   matching the progressive style of `docs/git-practice-guide.md`.
 - **FR-002**: Each step MUST include a clear learning objective, runnable
   commands (and GitHub web UI steps where applicable, such as creating a repo,
@@ -158,20 +169,25 @@ resolution steps restores a clean, synchronized repository state.
   include a dedicated GitHub HTTPS authentication preparation step (covering
   Git Credential Manager browser login and Personal Access Token usage, with a
   security warning never to embed tokens in remote URLs) before the first
-  `push`, and MUST cover both connecting an existing local repository to a new
-  GitHub repository and initializing a brand-new local + GitHub repository, as
-  well as cloning an existing repository (`git clone`).
+  `push`. They MUST warn learners to create an **empty** GitHub repository
+  (without checking "Add a README file" or `.gitignore`) for initial push labs,
+  cover both connecting an existing local repository and initializing a
+  brand-new local + GitHub repository, and instruct learners to exit any
+  existing `.git` directory (`cd ..`) before running `git clone` (using
+  text-based UI instructions rather than `.png` image links).
 - **FR-005**: The synchronization and remote-management steps MUST enforce the
   `pull` → edit → `add` → `commit` → `push` habit, explain why `pull` precedes
   `push`, and cover inspecting, removing, and re-adding remotes
   (`git remote -v`, `git remote remove`, `git remote add`), including the
   convention behind naming the primary remote `origin`.
 - **FR-006**: The collaboration steps (derived from `23_github/협업.md`) MUST
-  cover inviting/accepting GitHub collaborators, creating and switching to a
-  feature branch (`git branch`, `git switch`, optionally noting the
-  `git switch -c` shortcut), pushing the feature branch, creating and reviewing
-  a Pull Request on GitHub, and post-merge local cleanup (`git switch main`,
-  `git pull origin main`, `git branch -d`).
+  cover inviting/accepting GitHub collaborators (explicitly noting that solo
+  learners skip the invite step and complete the PR/self-review/merge loop on
+  their own repository), creating and switching to a feature branch
+  (`git branch`, `git switch`, optionally noting the `git switch -c` shortcut),
+  pushing the feature branch, creating and reviewing a Pull Request on GitHub,
+  and post-merge local cleanup (`git switch main`, `git pull origin main`,
+  `git branch -d`).
 - **FR-007**: The guide MUST include clear placeholder guidance so learners
   substitute their own GitHub account name, repository name, and branch name
   rather than copying example placeholders literally.
